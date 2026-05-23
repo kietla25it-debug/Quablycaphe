@@ -1,0 +1,66 @@
+HUONG DAN KET NOI UNG DUNG VOI MYSQL WORKBENCH / MYSQL SERVER
+
+Luu y quan trong:
+- MySQL Workbench chi la phan mem quan ly database.
+- Ung dung Java ket noi toi MySQL Server bang thu vien MySQL Connector/J.
+- Neu ban da them thu vien mysql-connector-j-9.7.0.jar vao IntelliJ thi co the chay truc tiep trong IntelliJ.
+- Neu chay bang file run.bat, hay copy file mysql-connector-j-9.7.0.jar vao thu muc lib cua project.
+
+1. Kiem tra file config/mysql.properties
+
+File da duoc sua san thanh:
+
+enabled=true
+host=localhost
+port=3306
+database=cofeManager
+username=root
+password=1234
+autoCreateSchema=true
+
+Neu mat khau MySQL cua ban khac 1234 thi sua dong:
+password=MAT_KHAU_MYSQL_CUA_BAN
+
+2. Tao database bang MySQL Workbench
+
+Mo MySQL Workbench, ket noi vao Local instance, mo tab Query va chay:
+
+CREATE DATABASE IF NOT EXISTS cofeManager
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE cofeManager;
+
+Neu autoCreateSchema=true thi ung dung co the tu tao bang khi chay.
+Neu muon tao bang thu cong, chay file:
+sql/schema_mysql.sql
+
+3. Chay test ket noi
+
+Neu dung file .bat:
+- Chay test_mysql_connection.bat
+
+Neu thanh cong se hien:
+Ket noi MySQL thanh cong!
+
+4. Chay ung dung
+
+- Trong IntelliJ IDEA Community:
+  Mo src/auroracafe/AuroraCafeApp.java va bam Run.
+
+- Hoac chay:
+  run.bat
+
+5. Loi thuong gap
+
+ClassNotFoundException: com.mysql.cj.jdbc.Driver
+=> Chua them mysql-connector-j-9.7.0.jar vao IntelliJ hoac chua copy vao thu muc lib.
+
+Access denied for user 'root'@'localhost'
+=> Sai username/password MySQL. Sua config/mysql.properties.
+
+Unknown database 'cofeManager'
+=> Chua tao database. Chay cau lenh CREATE DATABASE o tren.
+
+Communications link failure
+=> MySQL Server chua chay, sai host hoac sai port.

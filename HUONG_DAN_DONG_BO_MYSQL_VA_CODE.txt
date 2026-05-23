@@ -1,0 +1,55 @@
+HUONG DAN DONG BO CODE JAVA VOI FILE MYSQL
+
+Ban nay da duoc sua de dong bo voi file:
+sql/schema_mysql.sql
+
+1. File MySQL luu cac bang:
+- app_settings: cau hinh quan
+- users: tai khoan
+- menu_items: menu mon
+- cafe_tables: ban cafe
+- orders: order / hoa don
+- order_items: chi tiet mon trong order, co cot row_no
+- shift_records: cham cong
+- auth_history: lich su dang nhap / dang xuat
+
+2. Code Java da duoc sua dong bo:
+- config/mysql.properties da bat enabled=true
+- MySqlStore.java tao bang dung cau truc voi schema_mysql.sql
+- MySqlStore.java tu sua loi database cu neu bang order_items thieu cot row_no
+- run.bat chay voi classpath out;lib/*
+- test_mysql_connection.bat dung de test ket noi MySQL
+
+3. Cach chay dung:
+BUOC 1:
+Copy file mysql-connector-j-9.7.0.jar vao thu muc lib cua project
+hoac them file jar nay vao IntelliJ:
+File -> Project Structure -> Modules -> Dependencies -> + -> JARs or Directories
+
+BUOC 2:
+Mo config/mysql.properties va sua password neu can:
+password=MAT_KHAU_MYSQL_CUA_BAN
+
+BUOC 3:
+Mo MySQL Workbench, chay file:
+sql/schema_mysql.sql
+
+File nay se tao database cofeManager va tao san menu, ban, tai khoan quan ly.
+
+BUOC 4:
+Chay MySqlConnectionTest.
+Neu hien Ket noi MySQL thanh cong la da dung.
+
+BUOC 5:
+Chay AuroraCafeApp.
+
+4. Tai khoan quan ly mac dinh:
+username: quanly
+password: KNLuxury@2026
+
+5. Ve hoa don:
+- Du lieu order duoc luu trong MySQL o bang orders va order_items.
+- File hoa don .txt duoc code Java luu o:
+exports/invoices
+- File tong hop hoa don:
+exports/invoices/hoa_don_tong_hop.txt
